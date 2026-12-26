@@ -8,6 +8,12 @@ public void Restart()
 Time.timeScale = 1f;
 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 }
-public void Quit()
-{Application.Quit();}
+public void QuitGame()
+{
+#if UNITY_EDITOR
+UnityEditor.EditorApplication.isPlaying=false;
+#else
+Application.Quit();
+#endif
+}
 }
