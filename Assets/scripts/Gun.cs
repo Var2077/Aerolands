@@ -5,6 +5,9 @@ public class Gun : MonoBehaviour
 public Camera playerCamera;
 public TMP_Text ammoText;
 public TMP_Text reloadText;
+public AudioSource audioSource;
+public AudioClip gunshotSound;
+public AudioClip reloadSound;
 public int maxAmmo = 30;
 public float damage = 100f;
 public float range = 100f;
@@ -24,6 +27,7 @@ if(Input.GetKeyDown(KeyCode.R))
 {ammo = maxAmmo;
 UpdateAmmo();
 reloadText.gameObject.SetActive(false);
+audioSource.PlayOneShot(reloadSound);
 }
 return;
 }
@@ -36,6 +40,7 @@ nextShot = Time.time + fireRate;
 void Shoot()
 {
 ammo--; UpdateAmmo();
+audioSource.PlayOneShot(gunshotSound);
 RaycastHit hit;
 if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward,out hit,range))
 {

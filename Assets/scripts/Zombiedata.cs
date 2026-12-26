@@ -9,6 +9,8 @@ public class Zombiedata : MonoBehaviour
     public float damage = 10f;
     public float attackDistance = 1.5f;
     public float attackCooldown = 1f;
+    public AudioClip deathSound;
+    public AudioSource audioSource;
     private NavMeshAgent agent;
     private float nextAttack;
 
@@ -19,7 +21,7 @@ public class Zombiedata : MonoBehaviour
     }
     void Update()
     {
-    if (player == null) return;
+    if (player == null||!agent.enabled||!agent.isOnNavMesh)return;
     float distance = Vector3.Distance(transform.position, player.position);
     if(distance > attackDistance)agent.SetDestination(player.position);
     else
@@ -40,6 +42,14 @@ public class Zombiedata : MonoBehaviour
     }
     void Die()
     {
+    agent.enabled=false;
+    GetComponent<Collider>().enabled=false;
+    GameObject soundObject=new GameObject("DeathSound");
+    AudioSource sound=soundObject.AddComponent<AudioSource>();
+    sound.clip=audioSource.clip;
+    sound.volume=audioSource.volume;
+    sound.Play();
+    Destroy(soundObject,sound.clip.length);
     FindFirstObjectByType<Wavemanager>().ZombieKilled();
     Destroy(gameObject);
     }
